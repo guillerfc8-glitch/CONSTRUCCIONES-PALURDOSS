@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Web</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    header {
+      background: #1e3a8a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: #111827;
+      padding: 10px;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    nav button:hover {
+      text-decoration: underline;
+    }
+
+    .seccion {
+      display: none;
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .activa {
+      display: block;
+    }
+
+    iframe {
+      width: 100%;
+      height: 300px;
+      border: 0;
+      border-radius: 10px;
+    }
+
+    .integrantes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      text-align: center;
+    }
+
+    .persona {
+      background: #e5e7eb;
+      padding: 15px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Mi Web</h1>
+</header>
+
+<nav>
+  <button onclick="mostrar('info')">Información</button>
+  <button onclick="mostrar('mapa')">Mapa</button>
+  <button onclick="mostrar('integrantes')">Integrantes</button>
+</nav>
+
+<section id="info" class="seccion activa">
+  <h2>Información</h2>
+  <p>
+    Somos una empresa de arquitectura especializada en el diseño y construcción de edificios modernos.
+    Actualmente estamos desarrollando un nuevo edificio en Madrid con un diseño innovador,
+    enfocado en la sostenibilidad, eficiencia energética y comodidad.
+  </p>
+  <p>
+    El proyecto incluye viviendas, zonas verdes y espacios comunes pensados para mejorar la calidad de vida.
+    Nuestro objetivo es crear un entorno moderno, funcional y adaptado al futuro.
+  </p>
+</section>
+
+<section id="mapa" class="seccion">
+  <h2>Mapa de construcción</h2>
+  <p>Zona en desarrollo en Madrid:</p>
+
+  <iframe src="https://www.google.com/maps?q=Madrid+Nuevo+Norte&output=embed"></iframe>
+</section>
+
+<section id="integrantes" class="seccion">
+  <h2>Integrantes</h2>
+
+  <div class="integrantes">
+    <div class="persona">Guille</div>
+    <div class="persona">Ciro</div>
+    <div class="persona">Hugo</div>
+    <div class="persona">Imanol</div>
+  </div>
+</section>
+
+<script>
+  function mostrar(id) {
+    const secciones = document.querySelectorAll('.seccion');
+    secciones.forEach(sec => sec.classList.remove('activa'));
+    document.getElementById(id).classList.add('activa');
+  }
+</script>
+
+</body>
+</html>
